@@ -4,45 +4,59 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Transaction {
-    private long senderId;
-    private long recipientId;
-    private float amount;
+    private String senderId;
+    private String recipientId;
+    private double amount;
 
-    public Transaction() {
-    }
+    // ✅ new field for incentive
+    private double incentive;
 
-    public Transaction(long senderId, long recipientId, float amount) {
+    public Transaction() {}
+
+    public Transaction(String senderId, String recipientId, double amount) {
         this.senderId = senderId;
         this.recipientId = recipientId;
         this.amount = amount;
     }
 
-    public long getSenderId() {
+    public String getSenderId() {
         return senderId;
     }
 
-    public void setSenderId(long senderId) {
+    public void setSenderId(String senderId) {
         this.senderId = senderId;
     }
 
-    public long getRecipientId() {
+    public String getRecipientId() {
         return recipientId;
     }
 
-    public void setRecipientId(long recipientId) {
+    public void setRecipientId(String recipientId) {
         this.recipientId = recipientId;
     }
 
-    public float getAmount() {
+    public double getAmount() {
         return amount;
     }
 
-    public void setAmount(float amount) {
+    public void setAmount(double amount) {
         this.amount = amount;
+    }
+
+    // ✅ new getter/setter for incentive
+    public double getIncentive() {
+        return incentive;
+    }
+
+    public void setIncentive(double incentive) {
+        this.incentive = incentive;
     }
 
     @Override
     public String toString() {
-        return "Transaction {senderId=" + senderId + ", recipientId=" + recipientId + ", amount=" + amount + "}";
+        return "Transaction {senderId=" + senderId +
+                ", recipientId=" + recipientId +
+                ", amount=" + amount +
+                ", incentive=" + incentive + "}";
     }
 }
